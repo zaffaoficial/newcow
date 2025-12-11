@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Importing a clean sans-serif font to maintain the modern aesthetic -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
       tailwind.config = {
         theme: {
@@ -43,15 +44,469 @@
   <script type="importmap">
 {
   "imports": {
-    "react/": "https://esm.sh/react@^19.2.1/",
-    "react": "https://esm.sh/react@^19.2.1",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
     "lucide-react": "https://esm.sh/lucide-react@^0.560.0"
   }
 }
 </script>
 </head>
-  <body class="smooth-scroll">
-    <div id="root"></div>
+  <body class="smooth-scroll selection:bg-brand-accent selection:text-brand-black">
+    
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center cursor-pointer">
+            <span class="text-2xl font-bold tracking-tighter text-brand-white">
+              NEW<span class="text-brand-accent">COW</span>
+            </span>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#espaco" class="text-sm font-medium text-gray-300 hover:text-brand-accent transition-colors uppercase tracking-wide">Espaço</a>
+            <a href="#beneficios" class="text-sm font-medium text-gray-300 hover:text-brand-accent transition-colors uppercase tracking-wide">Benefícios</a>
+            <a href="#planos" class="text-sm font-medium text-gray-300 hover:text-brand-accent transition-colors uppercase tracking-wide">Planos</a>
+            <a href="#contato" class="text-sm font-medium text-gray-300 hover:text-brand-accent transition-colors uppercase tracking-wide">Contato</a>
+            <a href="#contato" class="px-5 py-2.5 text-sm font-bold text-brand-black bg-brand-accent hover:bg-brand-accentHover transition-all rounded-sm transform hover:-translate-y-0.5">
+              AGENDAR VISITA
+            </a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+              <i data-lucide="menu" width="28" height="28"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-xl border-t border-brand-gray absolute w-full">
+        <div class="px-4 pt-4 pb-8 space-y-4 flex flex-col items-center">
+          <a href="#espaco" class="mobile-link block text-base font-medium text-gray-300 hover:text-brand-accent py-2">Espaço</a>
+          <a href="#beneficios" class="mobile-link block text-base font-medium text-gray-300 hover:text-brand-accent py-2">Benefícios</a>
+          <a href="#planos" class="mobile-link block text-base font-medium text-gray-300 hover:text-brand-accent py-2">Planos</a>
+          <a href="#contato" class="mobile-link block text-base font-medium text-gray-300 hover:text-brand-accent py-2">Contato</a>
+          <a href="#contato" class="mobile-link w-full text-center mt-4 px-6 py-3 text-base font-bold text-brand-black bg-brand-accent hover:bg-brand-accentHover rounded-sm">
+            AGENDAR VISITA
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="relative w-full h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+          <img 
+            src="https://newcow.co/wp-content/uploads/2024/12/NewCow-salas-privativas-7.jpeg" 
+            alt="Coworking com muita luz natural e plantas" 
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-brand-black/80 via-brand-black/60 to-brand-black/90"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+          <span class="inline-block py-1 px-3 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-brand-accent text-xs font-bold tracking-widest uppercase mb-6 animate-fade-in-up">
+            Um novo jeito de trabalhar
+          </span>
+          
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+            Trabalhar bem é viver bem.
+          </h1>
+
+          <p class="text-xl md:text-2xl font-bold text-brand-accent mb-6">
+            O cowork com mais luz natural de Joinville
+          </p>
+
+          <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-gray-300 mb-10 leading-relaxed">
+            Mais do que um escritório, somos um ecossistema projetado para impulsionar sua produtividade, 
+            expandir seu networking e elevar o padrão do seu negócio.
+          </p>
+
+          <div class="flex justify-center">
+            <a 
+              href="#contato"
+              class="px-10 py-4 bg-brand-accent text-brand-black text-lg font-bold rounded-sm shadow-lg hover:shadow-brand-accent/20 hover:bg-brand-accentHover transition-all uppercase tracking-wide"
+            >
+              AGENDAR VISITA
+            </a>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-400">
+          <a href="#espaco" aria-label="Scroll down">
+            <i data-lucide="chevron-down" width="32" height="32"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="espaco" class="py-24 bg-brand-black border-y border-brand-gray/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col items-center text-center">
+            <span class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-4">
+              A Experiência NewCow
+            </span>
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-8 leading-tight">
+              Todo ambiente molda <span class="text-brand-accent">seus resultados.</span>
+            </h2>
+            
+            <div class="max-w-3xl space-y-8 text-lg text-gray-400 leading-relaxed">
+              <p>
+                Você já notou como o lugar onde você está influencia diretamente na qualidade do que você produz? 
+                No NewCow, cada detalhe foi projetado com uma única obsessão: 
+                <strong class="text-white"> a sua performance profissional</strong>.
+              </p>
+              
+              <p>
+                Não somos apenas um lugar com mesas e cadeiras. Somos o fim do isolamento do home office e a alternativa 
+                inteligente aos altos custos fixos de um escritório tradicional. Aqui, você encontra o equilíbrio perfeito entre 
+                a privacidade necessária para o trabalho focado e a conexão espontânea que gera novos negócios.
+              </p>
+
+              <div class="pt-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="p-6 border-l-2 border-brand-accent bg-brand-dark/30 hover:bg-brand-dark transition-colors">
+                  <h3 class="text-white font-bold text-xl mb-2">Foco Absoluto</h3>
+                  <p class="text-sm text-gray-500">Áreas projetadas para eliminar distrações quando você precisa entregar o seu melhor.</p>
+                </div>
+                <div class="p-6 border-l-2 border-brand-accent bg-brand-dark/30 hover:bg-brand-dark transition-colors">
+                  <h3 class="text-white font-bold text-xl mb-2">Conexão Real</h3>
+                  <p class="text-sm text-gray-500">Espaços de convivência onde um simples café pode se transformar na sua próxima parceria.</p>
+                </div>
+                <div class="p-6 border-l-2 border-brand-accent bg-brand-dark/30 hover:bg-brand-dark transition-colors">
+                  <h3 class="text-white font-bold text-xl mb-2">Profissionalismo</h3>
+                  <p class="text-sm text-gray-500">Receba seus clientes em um endereço de prestígio que transmite a credibilidade que sua empresa merece.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="beneficios" class="py-24 bg-brand-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+              Tudo o que você precisa para <span class="text-brand-accent">focar no essencial</span>
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+              Esqueça a burocracia de alugar salas comerciais. No NewCow, cuidamos de toda a infraestrutura 
+              para que você use sua energia apenas para crescer.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="p-8 bg-brand-dark border border-brand-gray rounded-sm hover:border-brand-accent/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl">
+              <div class="w-14 h-14 bg-brand-gray rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-brand-black transition-colors text-white">
+                <i data-lucide="wifi" width="28" height="28"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">Internet de Alta Performance</h3>
+              <p class="text-gray-400 leading-relaxed text-sm">
+                Conexão fibra óptica dedicada e redundante. Seu trabalho nunca para, nem a nossa internet.
+              </p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="p-8 bg-brand-dark border border-brand-gray rounded-sm hover:border-brand-accent/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl">
+              <div class="w-14 h-14 bg-brand-gray rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-brand-black transition-colors text-white">
+                <i data-lucide="users" width="28" height="28"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">Networking Real</h3>
+              <p class="text-gray-400 leading-relaxed text-sm">
+                Conecte-se com uma comunidade vibrante de empreendedores, freelancers e criativos.
+              </p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="p-8 bg-brand-dark border border-brand-gray rounded-sm hover:border-brand-accent/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl">
+              <div class="w-14 h-14 bg-brand-gray rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-brand-black transition-colors text-white">
+                <i data-lucide="coffee" width="28" height="28"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">Copa & Café Premium</h3>
+              <p class="text-gray-400 leading-relaxed text-sm">
+                Café moído na hora e áreas de convivência desenhadas para aquelas pausas inspiradoras.
+              </p>
+            </div>
+            <!-- Feature 4 -->
+            <div class="p-8 bg-brand-dark border border-brand-gray rounded-sm hover:border-brand-accent/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl">
+              <div class="w-14 h-14 bg-brand-gray rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-brand-black transition-colors text-white">
+                <i data-lucide="lock" width="28" height="28"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">Segurança 24/7</h3>
+              <p class="text-gray-400 leading-relaxed text-sm">
+                Acesso biométrico e monitoramento constante para você trabalhar com total tranquilidade.
+              </p>
+            </div>
+            <!-- Feature 5 -->
+            <div class="p-8 bg-brand-dark border border-brand-gray rounded-sm hover:border-brand-accent/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl">
+              <div class="w-14 h-14 bg-brand-gray rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-brand-black transition-colors text-white">
+                <i data-lucide="calendar" width="28" height="28"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">Salas de Reunião</h3>
+              <p class="text-gray-400 leading-relaxed text-sm">
+                Espaços equipados para impressionar seus clientes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="planos" class="py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+              Planos para o crescimento <span class="text-brand-accent">do seu negócio</span>
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+               Soluções sob medida para você e sua empresa.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            
+            <!-- Plan 1: Sala de Reunião -->
+            <div class="relative p-8 rounded-sm border transition-all duration-300 flex flex-col h-full bg-brand-black/50 border-brand-gray hover:border-gray-500">
+              <div class="mb-8">
+                <h3 class="text-2xl font-bold text-white mb-2">Sala de Reunião</h3>
+                <p class="text-gray-400 text-sm h-12">Impressione seus clientes em um ambiente profissional, equipado e com serviço de recepção.</p>
+              </div>
+              <div class="mb-8">
+                <div className="flex items-baseline">
+                  <span class="text-3xl font-extrabold text-white">Sob Consulta</span>
+                </div>
+              </div>
+              <ul class="space-y-4 mb-8 flex-grow">
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>TV 4K para Apresentações</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Wi-Fi Redundante</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Lousa de Vidro</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Serviço de Copa e Café</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Até 12 Pessoas</span>
+                </li>
+              </ul>
+              <a href="#contato" class="w-full py-4 rounded-sm text-center font-bold text-sm transition-all uppercase tracking-wide bg-white text-brand-black hover:bg-gray-200 block">
+                QUERO RECEBER ORÇAMENTO!
+              </a>
+            </div>
+
+            <!-- Plan 2: Sala Privativa (Recommended) -->
+            <div class="relative p-8 rounded-sm border transition-all duration-300 flex flex-col h-full bg-brand-black border-brand-accent shadow-2xl shadow-brand-accent/10 transform md:-translate-y-4">
+              <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-brand-accent text-brand-black text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+                Mais Popular
+              </div>
+              <div class="mb-8">
+                <h3 class="text-2xl font-bold text-white mb-2">Sala Privativa</h3>
+                <p class="text-gray-400 text-sm h-12">Privacidade total e cultura própria para sua equipe, com toda a infraestrutura inclusa.</p>
+              </div>
+              <div class="mb-8">
+                <div className="flex items-baseline">
+                  <span class="text-3xl font-extrabold text-white">Sob Consulta</span>
+                </div>
+              </div>
+              <ul class="space-y-4 mb-8 flex-grow">
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Acesso 24/7 Exclusivo</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Mobiliário Ergonômico</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Climatização Própria</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Limpeza e Manutenção</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Personalização do Espaço</span>
+                </li>
+              </ul>
+              <a href="#contato" class="w-full py-4 rounded-sm text-center font-bold text-sm transition-all uppercase tracking-wide bg-brand-accent text-brand-black hover:bg-brand-accentHover block">
+                QUERO RECEBER ORÇAMENTO!
+              </a>
+            </div>
+
+            <!-- Plan 3: Endereço Fiscal -->
+            <div class="relative p-8 rounded-sm border transition-all duration-300 flex flex-col h-full bg-brand-black/50 border-brand-gray hover:border-gray-500">
+              <div class="mb-8">
+                <h3 class="text-2xl font-bold text-white mb-2">Endereço Fiscal</h3>
+                <p class="text-gray-400 text-sm h-12">Profissionalize seu negócio com um endereço de prestígio sem os custos de um escritório físico.</p>
+              </div>
+              <div class="mb-8">
+                <div className="flex items-baseline">
+                  <span class="text-3xl font-extrabold text-white">Sob Consulta</span>
+                </div>
+              </div>
+              <ul class="space-y-4 mb-8 flex-grow">
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Endereço Comercial e Fiscal</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Gestão de Correspondência</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Desconto em Salas de Reunião</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Recepção de Clientes</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <i data-lucide="check" width="18" height="18" class="text-brand-accent mr-3 flex-shrink-0 mt-0.5"></i>
+                  <span>Sem Custo de Condomínio</span>
+                </li>
+              </ul>
+              <a href="#contato" class="w-full py-4 rounded-sm text-center font-bold text-sm transition-all uppercase tracking-wide bg-white text-brand-black hover:bg-gray-200 block">
+                QUERO RECEBER ORÇAMENTO!
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-brand-dark pt-24 pb-10 border-t border-brand-gray">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center text-center mb-16">
+          <div class="max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+              Pronto para elevar <br/>
+              <span class="text-brand-accent">seu nível de trabalho?</span>
+            </h2>
+            <p class="text-gray-400 mb-12 text-lg">
+              Venha tomar um café com a gente. Agende uma visita gratuita e sinta a diferença que um ambiente profissional faz no seu dia.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12 text-center">
+              <div class="flex flex-col items-center group">
+                <div class="w-14 h-14 bg-brand-black rounded-full flex items-center justify-center text-brand-accent mb-4 group-hover:bg-brand-accent group-hover:text-brand-black transition-all">
+                  <i data-lucide="map-pin" width="24" height="24"></i>
+                </div>
+                <h4 class="text-white font-bold mb-2">Localização</h4>
+                <p class="text-gray-400 text-sm">Rua João Pessoa, 2033<br/>Costa e Silva, Joinville - SC</p>
+              </div>
+
+              <div class="flex flex-col items-center group">
+                <div class="w-14 h-14 bg-brand-black rounded-full flex items-center justify-center text-brand-accent mb-4 group-hover:bg-brand-accent group-hover:text-brand-black transition-all">
+                  <i data-lucide="mail" width="24" height="24"></i>
+                </div>
+                <h4 class="text-white font-bold mb-2">Email</h4>
+                <p class="text-gray-400 text-sm">contato@newcow.co</p>
+              </div>
+
+              <div class="flex flex-col items-center group">
+                <div class="w-14 h-14 bg-brand-black rounded-full flex items-center justify-center text-brand-accent mb-4 group-hover:bg-brand-accent group-hover:text-brand-black transition-all">
+                  <i data-lucide="phone" width="24" height="24"></i>
+                </div>
+                <h4 class="text-white font-bold mb-2">Telefone</h4>
+                <p class="text-gray-400 text-sm">(47) 99999-9999</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center space-y-8">
+              <a 
+                href="https://wa.me/5547999999999" 
+                class="px-12 py-4 bg-brand-accent text-brand-black text-lg font-bold rounded-sm shadow-lg hover:shadow-brand-accent/20 hover:bg-brand-accentHover transition-all uppercase tracking-wide"
+              >
+                AGENDAR VISITA NO WHATSAPP
+              </a>
+
+              <div class="flex space-x-4">
+                <a href="#" class="w-10 h-10 border border-gray-600 rounded-full flex items-center justify-center text-gray-400 hover:text-brand-accent hover:border-brand-accent transition-all">
+                  <i data-lucide="instagram" width="18" height="18"></i>
+                </a>
+                <a href="#" class="w-10 h-10 border border-gray-600 rounded-full flex items-center justify-center text-gray-400 hover:text-brand-accent hover:border-brand-accent transition-all">
+                  <i data-lucide="linkedin" width="18" height="18"></i>
+                </a>
+                <a href="#" class="w-10 h-10 border border-gray-600 rounded-full flex items-center justify-center text-gray-400 hover:text-brand-accent hover:border-brand-accent transition-all">
+                  <i data-lucide="facebook" width="18" height="18"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-gray pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+          <p>&copy; 2025 NewCow Coworking. Todos os direitos reservados.</p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+            <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Icons
+      lucide.createIcons();
+
+      // Mobile Menu Toggle
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      let isMenuOpen = false;
+
+      if (btn && menu) {
+        btn.addEventListener('click', () => {
+          isMenuOpen = !isMenuOpen;
+          if (isMenuOpen) {
+            menu.classList.remove('hidden');
+          } else {
+            menu.classList.add('hidden');
+          }
+        });
+
+        // Close menu when clicking links
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => {
+            isMenuOpen = false;
+            menu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Navbar Scroll Effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (navbar) {
+          if (window.scrollY > 50) {
+            navbar.classList.add('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+            navbar.classList.remove('bg-transparent', 'py-6');
+          } else {
+            navbar.classList.remove('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+            navbar.classList.add('bg-transparent', 'py-6');
+          }
+        }
+      });
+    </script>
   </body>
 </html>
